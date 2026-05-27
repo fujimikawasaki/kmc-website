@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawasaki Malayalee Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Malayalam:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9912E;
+  --gold-light: #F0C870;
+  --deep: #12251A;
+  --green: #1E4A2A;
+  --green-mid: #2D6B3C;
+  --warm: #F6F1E8;
+  --warm-dark: #EDE5D4;
+  --accent: #B84020;
+  --cream: #FFFDF8;
+  --text: #1A1A1A;
+  --text-muted: #666;
+  --border: rgba(0,0,0,0.09);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── LANG BAR ── */
+.lang-bar {
+  background: var(--deep);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2rem;
+  border-bottom: 1px solid rgba(201,145,46,0.2);
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.lang-btn.active, .lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── NAV ── */
+nav {
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  border-bottom: 2px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.nav-emblem {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif Malayalam', serif; font-size: 20px;
+  color: var(--deep); font-weight: 600; flex-shrink: 0;
+}
+.nav-brand-main { font-family: 'Playfair Display', serif; font-size: 15px; color: #fff; display: block; }
+.nav-brand-sub { font-size: 10px; color: var(--gold); letter-spacing: 0.07em; text-transform: uppercase; display: block; }
+.nav-links { display: flex; list-style: none; gap: 0; }
+.nav-links li a {
+  display: flex; align-items: center;
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-size: 13px; padding: 0 13px; height: 64px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s; cursor: pointer; letter-spacing: 0.01em;
+}
+.nav-links li a:hover, .nav-links li a.active { color: #fff; border-bottom-color: var(--gold); }
+.nav-join {
+  background: var(--gold); color: var(--deep) !important;
+  border-radius: 4px; padding: 7px 18px !important;
+  height: auto !important; border-bottom: none !important;
+  font-weight: 500 !important; margin-left: 6px;
+}
+.nav-join:hover { background: #dfa83a !important; border-bottom: none !important; }
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SHARED ── */
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 3rem 2rem; }
+.section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--deep); }
+.section-title .ml { font-family: 'Noto Serif Malayalam', serif; font-size: 16px; color: var(--green-mid); margin-left: 8px; }
+.section-link { font-size: 12px; color: var(--accent); text-decoration: none; cursor: pointer; }
+.page-hero {
+  background: var(--deep); padding: 3rem 2rem 2.5rem;
+  border-bottom: 2px solid var(--gold);
+}
+.page-hero h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; margin-bottom: 4px; }
+.page-hero .ml-title { font-family: 'Noto Serif Malayalam', serif; font-size: 18px; color: var(--gold); display: block; margin-bottom: 8px; }
+.page-hero p { color: rgba(255,255,255,0.65); font-size: 14px; max-width: 520px; line-height: 1.7; }
+.divider { height: 1px; background: var(--border); margin: 0 2rem; }
+.btn-gold {
+  background: var(--gold); color: var(--deep); border: none;
+  padding: 10px 22px; border-radius: 4px; font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+}
+.btn-gold:hover { background: #dfa83a; }
+.btn-outline-dark {
+  background: transparent; color: var(--deep); border: 1.5px solid var(--deep);
+  padding: 9px 20px; border-radius: 4px; font-size: 13px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.btn-outline-dark:hover { background: var(--deep); color: #fff; }
+.tag {
+  display: inline-block; font-size: 11px; padding: 3px 9px;
+  border-radius: 3px; font-weight: 500; letter-spacing: 0.02em;
+}
+.tag-festival { background: #FFF3E0; color: #BF5000; }
+.tag-cultural { background: #EDE7F6; color: #4527A0; }
+.tag-food { background: #FCE4EC; color: #880E4F; }
+.tag-meetup { background: #E8F5E9; color: #256029; }
+.tag-sports { background: #E3F2FD; color: #0D47A1; }
+.tag-news { background: #FFF8E1; color: #827717; }
+.tag-blog { background: #E0F7FA; color: #006064; }
+
+/* ── HOME PAGE ── */
+.hero {
+  background: var(--deep); padding: 4.5rem 2rem 3.5rem;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+  background: repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(201,145,46,0.04) 10px,rgba(201,145,46,0.04) 11px);
+  pointer-events: none;
+}
+.hero-inner { max-width: 560px; position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(201,145,46,0.15); border: 1px solid rgba(201,145,46,0.4);
+  color: var(--gold); font-size: 11px; padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.hero h1 { font-family: 'Noto Serif Malayalam', serif; font-size: 30px; color: #fff; line-height: 1.3; margin-bottom: 4px; }
+.hero h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); font-style: italic; margin-bottom: 1rem; }
+.hero p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.75; margin-bottom: 1.8rem; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-hero-outline {
+  background: transparent; color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 22px; border-radius: 4px; font-size: 13px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.btn-hero-outline:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+.hero-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(201,145,46,0.2); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); }
+.stat-label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.news-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.news-card {
+  background: var(--cream); border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--border); cursor: pointer; transition: transform 0.18s, box-shadow 0.18s;
+}
+.news-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.news-card-img { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.news-card-body { padding: 10px 12px 12px; }
+.news-card-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; font-weight: 500; }
+.news-card-title { font-size: 13px; font-weight: 500; line-height: 1.4; color: #111; }
+.news-card-date { font-size: 11px; color: #999; margin-top: 5px; }
+
+.notice-board { background: #fffdf5; border: 1px solid rgba(201,145,46,0.3); border-radius: 8px; padding: 1.2rem; }
+.notice-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; }
+.notice-item:last-child { border-bottom: none; padding-bottom: 0; }
+.notice-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.notice-text { font-size: 13px; color: #333; line-height: 1.45; }
+.notice-time { font-size: 11px; color: #bbb; margin-top: 2px; }
+
+.events-strip { display: flex; flex-direction: column; gap: 10px; }
+.event-row {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 6px;
+  display: flex; align-items: center; gap: 14px; padding: 12px 16px;
+  cursor: pointer; transition: border-color 0.2s;
+}
+.event-row:hover { border-color: var(--gold); }
+.event-datebox { background: var(--deep); color: #fff; border-radius: 4px; width: 44px; min-width: 44px; text-align: center; padding: 6px 4px; }
+.event-datebox .mo { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
+.event-datebox .dy { font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1; }
+.event-info { flex: 1; }
+.event-name { font-size: 14px; font-weight: 500; color: #111; }
+.event-meta { font-size: 12px; color: #888; margin-top: 2px; }
+
+/* ── EVENTS PAGE ── */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter-btn {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 20px;
+  font-size: 12px; padding: 5px 14px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; color: var(--text-muted);
+}
+.filter-btn.active, .filter-btn:hover { background: var(--deep); color: #fff; border-color: var(--deep); }
+.month-block { margin-bottom: 2rem; }
+.month-label {
+  font-family: 'Playfair Display', serif; font-size: 18px; color: var(--green);
+  border-bottom: 2px solid var(--gold); padding-bottom: 6px; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.month-label .ml-month { font-family: 'Noto Serif Malayalam', serif; font-size: 14px; color: var(--text-muted); }
+.event-card {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 8px;
+  display: flex; gap: 0; overflow: hidden; margin-bottom: 12px;
+  cursor: pointer; transition: box-shadow 0.2s, transform 0.2s;
+}
+.event-card:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+.event-card-side { background: var(--deep); width: 64px; min-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 8px; }
+.event-card-side .day { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; line-height: 1; }
+.event-card-side .mon { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
+.event-card-body { padding: 14px 18px; flex: 1; }
+.event-card-name { font-size: 15px; font-weight: 500; color: #111; margin-bottom: 4px; }
+.event-card-meta { font-size: 12px; color: #777; margin-bottom: 8px; line-height: 1.5; }
+.event-card-desc { font-size: 13px; color: #555; line-height: 1.6; }
+.event-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+
+/* ── MEMBERS PAGE ── */
+.members-search { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.members-search input {
+  flex: 1; min-width: 180px; padding: 9px 14px; border: 1px solid var(--border);
+  border-radius: 4px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+  background: var(--cream); color: var(--text);
+}
+.members-search input:focus { outline: none; border-color: var(--gold); }
+.members-search select {
+  padding: 9px 14px; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; background: var(--cream);
+  color: var(--text); cursor: pointer;
+}
+.members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.member-card {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 8px;
+  padding: 18px 12px; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.member-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.member-avatar {
+  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 17px; color: #fff;
+}
+.member-name { font-size: 14px; font-weight: 500; color: #111; }
+.member-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.member-area { font-size: 12px; color: var(--green-mid); margin-top: 2px; }
+.member-since { font-size: 11px; color: #bbb; margin-top: 4px; }
+.exec-section { margin-bottom: 2.5rem; }
+.exec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.exec-card {
+  background: var(--deep); border-radius: 8px; padding: 20px 14px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.exec-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+.exec-avatar { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; color: var(--deep); background: var(--gold); }
+.exec-name { font-size: 14px; font-weight: 500; color: #fff; }
+.exec-role { font-size: 12px; color: var(--gold); margin-top: 3px; }
+.exec-area { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+
+/* ── JOIN / SIGNUP PAGE ── */
+.signup-wrap { max-width: 620px; }
+.form-card { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem; }
+.form-card-title { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--deep); margin-bottom: 1.2rem; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.form-card-title .step-num { background: var(--gold); color: var(--deep); width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'DM Sans', sans-serif; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-row.single { grid-template-columns: 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 12px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif; background: #fff;
+  color: var(--text); transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+.checkbox-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: #444; }
+.checkbox-item input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+.membership-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.mem-option {
+  border: 2px solid var(--border); border-radius: 6px; padding: 14px;
+  cursor: pointer; transition: border-color 0.2s; position: relative;
+}
+.mem-option.selected { border-color: var(--gold); background: #fffbf0; }
+.mem-option-name { font-size: 14px; font-weight: 500; color: #111; }
+.mem-option-price { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); margin: 4px 0; }
+.mem-option-desc { font-size: 12px; color: #777; }
+.form-submit { display: flex; align-items: center; gap: 14px; margin-top: 1rem; }
+.form-submit .note { font-size: 12px; color: #999; }
+
+/* ── NEWS PAGE ── */
+.news-hero-img { font-size: 60px; display: flex; align-items: center; justify-content: center; height: 160px; background: var(--warm-dark); border-radius: 8px; margin-bottom: 1.5rem; }
+.news-featured { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; margin-bottom: 2rem; }
+.news-featured-main {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  cursor: pointer; transition: box-shadow 0.2s;
+}
+.news-featured-main:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.nfm-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 50px; background: var(--warm-dark); }
+.nfm-body { padding: 16px 18px; }
+.nfm-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+.nfm-title { font-family: 'Playfair Display', serif; font-size: 18px; color: #111; line-height: 1.35; margin-bottom: 8px; }
+.nfm-excerpt { font-size: 13px; color: #666; line-height: 1.6; }
+.nfm-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; color: #aaa; }
+.news-sidebar-list { display: flex; flex-direction: column; gap: 12px; }
+.news-side-item {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 6px;
+  padding: 12px 14px; cursor: pointer; transition: border-color 0.2s;
+}
+.news-side-item:hover { border-color: var(--gold); }
+.nsi-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 500; margin-bottom: 4px; }
+.nsi-title { font-size: 13px; font-weight: 500; color: #111; line-height: 1.4; }
+.nsi-date { font-size: 11px; color: #aaa; margin-top: 4px; }
+.news-all-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.news-all-card {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+  cursor: pointer; transition: transform 0.2s;
+}
+.news-all-card:hover { transform: translateY(-2px); }
+.nac-img { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.nac-body { padding: 10px 12px 12px; }
+
+/* ── ABOUT PAGE ── */
+.about-hero-content { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; padding: 3rem 2rem; }
+.about-story h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--deep); margin-bottom: 1rem; }
+.about-story p { font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 1rem; }
+.about-ml-quote { font-family: 'Noto Serif Malayalam', serif; font-size: 18px; color: var(--green); line-height: 1.6; border-left: 3px solid var(--gold); padding-left: 1rem; margin: 1.5rem 0; }
+.about-values { background: var(--cream); border-radius: 8px; border: 1px solid var(--border); padding: 1.5rem; }
+.about-values h3 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--deep); margin-bottom: 1rem; }
+.value-item { display: flex; gap: 12px; margin-bottom: 14px; }
+.value-icon { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.value-title { font-size: 13px; font-weight: 500; color: #111; }
+.value-desc { font-size: 12px; color: #777; margin-top: 2px; line-height: 1.5; }
+.timeline { position: relative; padding: 2rem; }
+.timeline::before { content: ''; position: absolute; left: calc(2rem + 18px); top: 2rem; bottom: 2rem; width: 2px; background: var(--gold); opacity: 0.3; }
+.tl-item { display: flex; gap: 16px; margin-bottom: 1.8rem; position: relative; }
+.tl-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); border: 3px solid var(--warm); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; z-index: 1; }
+.tl-year { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); font-weight: 700; }
+.tl-title { font-size: 14px; font-weight: 500; color: #111; }
+.tl-desc { font-size: 13px; color: #666; margin-top: 2px; line-height: 1.5; }
+.contacts-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.contact-card { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+.contact-val { font-size: 14px; font-weight: 500; color: var(--deep); }
+.contact-sub { font-size: 12px; color: #999; margin-top: 2px; }
+
+/* ── GALLERY PAGE ── */
+.gallery-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gallery-item {
+  border-radius: 6px; overflow: hidden; cursor: pointer;
+  position: relative; transition: transform 0.2s;
+  background: var(--warm-dark);
+}
+.gallery-item:hover { transform: scale(1.02); }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-img { width: 100%; height: 100%; min-height: 120px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.gallery-item.tall .gallery-img { min-height: 250px; }
+.gallery-item.wide .gallery-img { min-height: 120px; }
+.gallery-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(18,37,26,0.85));
+  padding: 20px 12px 10px; opacity: 0; transition: opacity 0.2s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption { font-size: 12px; color: #fff; font-weight: 500; }
+.gallery-year { font-size: 11px; color: var(--gold); margin-top: 2px; }
+
+/* ── BLOG PAGE ── */
+.blog-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
+.blog-main { }
+.blog-sidebar { }
+.blog-featured {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  margin-bottom: 1.5rem; cursor: pointer; transition: box-shadow 0.2s;
+}
+.blog-featured:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.bfeat-img { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 50px; background: var(--warm-dark); }
+.bfeat-body { padding: 16px 18px; }
+.bfeat-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+.bfeat-title { font-family: 'Playfair Display', serif; font-size: 19px; color: #111; line-height: 1.35; margin-bottom: 8px; }
+.bfeat-author { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.author-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff; }
+.author-name { font-size: 12px; font-weight: 500; }
+.author-date { font-size: 11px; color: #aaa; }
+.blog-list-item {
+  background: var(--cream); border: 1px solid var(--border); border-radius: 6px;
+  padding: 14px; display: flex; gap: 12px; cursor: pointer; transition: border-color 0.2s; margin-bottom: 12px;
+}
+.blog-list-item:hover { border-color: var(--gold); }
+.bli-img { width: 64px; height: 64px; border-radius: 4px; background: var(--warm-dark); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.bli-title { font-size: 14px; font-weight: 500; color: #111; line-height: 1.4; }
+.bli-meta { font-size: 12px; color: #aaa; margin-top: 4px; }
+.blog-sidebar-widget { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.widget-title { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.write-btn-wrap { text-align: center; padding: 8px 0; }
+.write-btn-wrap p { font-size: 13px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+.topic-pill {
+  display: inline-block; font-size: 12px; padding: 4px 12px;
+  border: 1px solid var(--border); border-radius: 20px; margin: 3px;
+  cursor: pointer; color: var(--text-muted); transition: all 0.2s;
+  background: #fff;
+}
+.topic-pill:hover { background: var(--deep); color: #fff; border-color: var(--deep); }
+.recent-post { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.recent-post:last-child { border-bottom: none; }
+.rp-img { width: 40px; height: 40px; border-radius: 4px; background: var(--warm-dark); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.rp-title { font-size: 13px; color: #333; line-height: 1.4; }
+.rp-date { font-size: 11px; color: #bbb; margin-top: 2px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep); padding: 2.5rem 2rem 1.5rem;
+  border-top: 2px solid var(--gold); margin-top: 3rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.footer-brand-text { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 8px; line-height: 1.7; }
+.footer-col-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 10px; }
+.footer-link { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 6px; cursor: pointer; transition: color 0.15s; }
+.footer-link:hover { color: rgba(255,255,255,0.85); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.28); }
+.footer-flags { font-size: 18px; display: flex; gap: 5px; }
+
+/* ── SUCCESS TOAST ── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: var(--green); color: #fff; padding: 12px 20px;
+  border-radius: 6px; font-size: 14px; font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transform: translateY(80px); opacity: 0; transition: all 0.3s;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lang-btn active">EN</button>
+  <button class="lang-btn">മലയാളം</button>
+  <button class="lang-btn">日本語</button>
+</div>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-emblem">ക</div>
+    <div>
+      <span class="nav-brand-main">Kawasaki Malayalee Community</span>
+      <span class="nav-brand-sub">Fujimi · Kanagawa · Japan</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('events')" id="nav-events">Events</a></li>
+    <li><a onclick="showPage('members')" id="nav-members">Members</a></li>
+    <li><a onclick="showPage('news')" id="nav-news">News</a></li>
+    <li><a onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+    <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('join')" id="nav-join" class="nav-join">Register free</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════ HOME PAGE ════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🌴 Kerala heart, Japan home</div>
+      <h1>കവസാക്കി മലയാളി കമ്മ്യൂണിറ്റി</h1>
+      <h2>Kawasaki Malayalee Community</h2>
+      <p>A warm home away from home for Keralites living in Kawasaki & Fujimi. Celebrating our culture, language, and traditions together in the heart of Kanagawa, Japan.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="showPage('join')">Register free — join us</button>
+        <button class="btn-hero-outline" onclick="showPage('events')">Upcoming events</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">120+</div><div class="stat-label">Families</div></div>
+        <div><div class="stat-num">8+</div><div class="stat-label">Years active</div></div>
+        <div><div class="stat-num">30+</div><div class="stat-label">Events / year</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="home-grid">
+      <div>
+        <div class="section-header">
+          <div class="section-title">Latest news <span class="ml">വാർത്ത</span></div>
+          <a class="section-link" onclick="showPage('news')">All news →</a>
+        </div>
+        <div class="news-cards">
+          <div class="news-card" onclick="showPage('news')">
+            <div class="news-card-img" style="background:#FFF3E0">🥁</div>
+            <div class="news-card-body">
+              <div class="news-card-tag">Festival</div>
+              <div class="news-card-title">Onam 2025 celebrations announced</div>
+              <div class="news-card-date">May 22, 2025</div>
+            </div>
+          </div>
+          <div class="news-card" onclick="showPage('news')">
+            <div class="news-card-img" style="background:#E8F5E9">📚</div>
+            <div class="news-card-body">
+              <div class="news-card-tag">Education</div>
+              <div class="news-card-title">Malayalam classes starting June</div>
+              <div class="news-card-date">May 15, 2025</div>
+            </div>
+          </div>
+          <div class="news-card" onclick="showPage('news')">
+            <div class="news-card-img" style="background:#EDE7F6">🍛</div>
+            <div class="news-card-body">
+              <div class="news-card-tag">Food</div>
+              <div class="news-card-title">Sadhya potluck — 50 families!</div>
+              <div class="news-card-date">May 4, 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-header">
+          <div class="section-title">Notice board <span class="ml">അറിയിപ്പ്</span></div>
+        </div>
+        <div class="notice-board">
+          <div class="notice-item"><div class="notice-dot" style="background:#C9912E"></div><div><div class="notice-text">Vishu Kani exchange — bring flowers & items to June 2 meetup at Fujimi Civic Center.</div><div class="notice-time">2 days ago</div></div></div>
+          <div class="notice-item"><div class="notice-dot" style="background:#2D6B3C"></div><div><div class="notice-text">New WhatsApp group for families with school-age children. Contact admin to join.</div><div class="notice-time">5 days ago</div></div></div>
+          <div class="notice-item"><div class="notice-dot" style="background:#B84020"></div><div><div class="notice-text">Volunteers needed for Onam setup committee. Register by June 15.</div><div class="notice-time">1 week ago</div></div></div>
+          <div class="notice-item"><div class="notice-dot" style="background:#7B5EA7"></div><div><div class="notice-text">New members welcome! Share this site with Malayalee friends in Kawasaki & Fujimi.</div><div class="notice-time">2 weeks ago</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Upcoming events <span class="ml">പരിപാടികൾ</span></div>
+      <a class="section-link" onclick="showPage('events')">Full calendar →</a>
+    </div>
+    <div class="events-strip">
+      <div class="event-row"><div class="event-datebox"><div class="mo">Jun</div><div class="dy">2</div></div><div class="event-info"><div class="event-name">Vishu Kani & Family Meetup</div><div class="event-meta">Fujimi Civic Center · 11:00 AM</div></div><span class="tag tag-festival">Festival</span></div>
+      <div class="event-row"><div class="event-datebox"><div class="mo">Jun</div><div class="dy">15</div></div><div class="event-info"><div class="event-name">Malayalam Language Class (children)</div><div class="event-meta">Online (Zoom) · 10:00 AM</div></div><span class="tag tag-cultural">Cultural</span></div>
+      <div class="event-row"><div class="event-datebox"><div class="mo">Jul</div><div class="dy">6</div></div><div class="event-info"><div class="event-name">Kerala Sadhya & Potluck Lunch</div><div class="event-meta">Kawasaki Community Hall · 12:00 PM</div></div><span class="tag tag-food">Food</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ EVENTS PAGE ════════════════ -->
+<div id="page-events" class="page">
+  <div class="page-hero">
+    <h1>Events Calendar <span class="ml-title">പരിപാടി കലണ്ടർ</span></h1>
+    <p>Festivals, meetups, cultural programmes and community gatherings throughout the year.</p>
+  </div>
+  <div class="section">
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Festival</button>
+      <button class="filter-btn">Cultural</button>
+      <button class="filter-btn">Food</button>
+      <button class="filter-btn">Meetup</button>
+      <button class="filter-btn">Sports</button>
+    </div>
+    <div class="month-block">
+      <div class="month-label">June 2025 <span class="ml-month">ജൂൺ</span></div>
+      <div class="event-card"><div class="event-card-side"><div class="day">2</div><div class="mon">Jun</div></div><div class="event-card-body"><div class="event-card-name">Vishu Kani & Family Meetup</div><div class="event-card-meta">📍 Fujimi Civic Center, Kanagawa &nbsp;·&nbsp; 🕙 11:00 AM – 4:00 PM</div><div class="event-card-desc">Annual Vishu celebration with traditional kani display, family games, cultural performances, and shared meals. All families welcome!</div><div class="event-card-footer"><span class="tag tag-festival">Festival</span><button class="btn-gold" style="padding:6px 16px;font-size:12px">RSVP</button></div></div></div>
+      <div class="event-card"><div class="event-card-side"><div class="day">15</div><div class="mon">Jun</div></div><div class="event-card-body"><div class="event-card-name">Malayalam Language Class — Children</div><div class="event-card-meta">📍 Online via Zoom &nbsp;·&nbsp; 🕙 10:00 AM – 12:00 PM</div><div class="event-card-desc">Fortnightly Malayalam reading and writing class for children aged 5–14. Taught by experienced teachers from Kerala.</div><div class="event-card-footer"><span class="tag tag-cultural">Cultural</span><button class="btn-gold" style="padding:6px 16px;font-size:12px">Register</button></div></div></div>
+      <div class="event-card"><div class="event-card-side"><div class="day">28</div><div class="mon">Jun</div></div><div class="event-card-body"><div class="event-card-name">Annual Cricket Tournament</div><div class="event-card-meta">📍 Kawasaki Sports Ground &nbsp;·&nbsp; 🕙 9:00 AM – 6:00 PM</div><div class="event-card-desc">Inter-community cricket day! Teams of 8. Prizes for top scorer and best fielder. Lunch provided for all participants.</div><div class="event-card-footer"><span class="tag tag-sports">Sports</span><button class="btn-gold" style="padding:6px 16px;font-size:12px">Join a team</button></div></div></div>
+    </div>
+    <div class="month-block">
+      <div class="month-label">July 2025 <span class="ml-month">ജൂലൈ</span></div>
+      <div class="event-card"><div class="event-card-side"><div class="day">6</div><div class="mon">Jul</div></div><div class="event-card-body"><div class="event-card-name">Kerala Sadhya & Potluck Lunch</div><div class="event-card-meta">📍 Kawasaki Community Hall &nbsp;·&nbsp; 🕙 12:00 PM – 3:00 PM</div><div class="event-card-desc">Bring your favourite Kerala dish to share! We'll set up a traditional banana-leaf sadhya together. Sign-up sheet for dishes will be circulated.</div><div class="event-card-footer"><span class="tag tag-food">Food</span><button class="btn-gold" style="padding:6px 16px;font-size:12px">RSVP + Dish</button></div></div></div>
+      <div class="event-card"><div class="event-card-side"><div class="day">20</div><div class="mon">Jul</div></div><div class="event-card-body"><div class="event-card-name">Kuchipudi & Mohiniyattam Evening</div><div class="event-card-meta">📍 Fujimi Cultural Centre &nbsp;·&nbsp; 🕖 6:30 PM – 9:00 PM</div><div class="event-card-desc">Classical dance performances by members of our community. Featuring solo and group numbers. Refreshments after the show.</div><div class="event-card-footer"><span class="tag tag-cultural">Cultural</span><button class="btn-gold" style="padding:6px 16px;font-size:12px">Book seat</button></div></div></div>
+    </div>
+    <div class="month-block">
+      <div class="month-label">September 2025 <span class="ml-month">സെപ്റ്റംബർ</span></div>
+      <div class="event-card"><div class="event-card-side"><div class="day">5</div><div class="mon">Sep</div></div><div class="event-card-body"><div class="event-card-name">🌟 Onam Grand Celebration 2025</div><div class="event-card-meta">📍 Kawasaki Stadium Hall &nbsp;·&nbsp; 🕙 10:00 AM – 9:00 PM</div><div class="event-card-desc">Our biggest event of the year! Pookalam competition, Thiruvathirakali, Pulikali, grand sadhya, cultural stage show, and much more. The whole Malayalee community of Kanagawa comes together.</div><div class="event-card-footer"><span class="tag tag-festival">Festival</span><button class="btn-gold" style="padding:6px 16px;font-size:12px">Register family</button></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ MEMBERS PAGE ════════════════ -->
+<div id="page-members" class="page">
+  <div class="page-hero">
+    <h1>Community Members <span class="ml-title">കമ്മ്യൂണിറ്റി അംഗങ്ങൾ</span></h1>
+    <p>Meet the families and individuals who make our community vibrant and strong.</p>
+  </div>
+  <div class="section">
+    <div class="exec-section">
+      <div class="section-title" style="margin-bottom:1rem">Executive Committee <span class="ml">ഭാരവാഹികൾ</span></div>
+      <div class="exec-grid">
+        <div class="exec-card"><div class="exec-avatar">AJ</div><div class="exec-name">Arun Jose</div><div class="exec-role">Community Chair</div><div class="exec-area">Fujimi</div></div>
+        <div class="exec-card"><div class="exec-avatar">PM</div><div class="exec-name">Priya Mathew</div><div class="exec-role">Events Lead</div><div class="exec-area">Kawasaki</div></div>
+        <div class="exec-card"><div class="exec-avatar">SK</div><div class="exec-name">Suresh Kumar</div><div class="exec-role">Treasurer</div><div class="exec-area">Fujimi</div></div>
+        <div class="exec-card"><div class="exec-avatar">RN</div><div class="exec-name">Rema Nair</div><div class="exec-role">Cultural Secretary</div><div class="exec-area">Kawasaki</div></div>
+        <div class="exec-card"><div class="exec-avatar">BV</div><div class="exec-name">Biju Varghese</div><div class="exec-role">Sports Coordinator</div><div class="exec-area">Kawasaki</div></div>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-title">All members <span class="ml">എല്ലാ അംഗങ്ങളും</span></div>
+    </div>
+    <div class="members-search">
+      <input type="text" placeholder="Search by name or location…" id="memberSearch" oninput="filterMembers()">
+      <select onchange="filterMembers()" id="memberArea">
+        <option value="">All areas</option>
+        <option>Fujimi</option>
+        <option>Kawasaki</option>
+        <option>Sagamihara</option>
+        <option>Yokohama</option>
+      </select>
+    </div>
+    <div class="members-grid" id="membersGrid">
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ JOIN PAGE ════════════════ -->
+<div id="page-join" class="page">
+  <div class="page-hero">
+    <h1>Join Our Community <span class="ml-title">അംഗമാകൂ</span></h1>
+    <p>Membership is completely free! Fill in the form below to register and become part of the Kawasaki Fujimi Malayalee Community family.</p>
+  </div>
+  <div class="section">
+    <div class="signup-wrap">
+      <div class="form-card">
+        <div class="form-card-title"><span class="step-num">1</span> Registration Type</div>
+        <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:6px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">🎉</span>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:#1b5e20">Membership is 100% free!</div>
+            <div style="font-size:12px;color:#388e3c;margin-top:2px">Our community is open to all Malayalees living in Kawasaki & Fujimi. No fees, no charges — ever.</div>
+          </div>
+        </div>
+        <div class="membership-options">
+          <div class="mem-option selected" onclick="selectMem(this)">
+            <div class="mem-option-name">Family</div>
+            <div class="mem-option-price" style="font-size:16px;color:var(--green-mid)">All family members</div>
+            <div class="mem-option-desc">Register your whole household. Everyone joins together.</div>
+          </div>
+          <div class="mem-option" onclick="selectMem(this)">
+            <div class="mem-option-name">Individual</div>
+            <div class="mem-option-price" style="font-size:16px;color:var(--green-mid)">Just me</div>
+            <div class="mem-option-desc">Single person registration. Full access to all events.</div>
+          </div>
+          <div class="mem-option" onclick="selectMem(this)">
+            <div class="mem-option-name">Student</div>
+            <div class="mem-option-price" style="font-size:16px;color:var(--green-mid)">Student member</div>
+            <div class="mem-option-desc">For Malayalee students studying in Kanagawa.</div>
+          </div>
+          <div class="mem-option" onclick="selectMem(this)">
+            <div class="mem-option-name">Senior / Retired</div>
+            <div class="mem-option-price" style="font-size:16px;color:var(--green-mid)">Senior member</div>
+            <div class="mem-option-desc">For elders aged 60+. Extra care and support provided.</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title"><span class="step-num">2</span> Personal Details</div>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input type="text" placeholder="e.g. Arun"></div>
+          <div class="form-group"><label>Last name / Family name</label><input type="text" placeholder="e.g. Jose"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Name in Malayalam</label><input type="text" placeholder="മലയാളത്തിൽ"></div>
+          <div class="form-group"><label>Date of birth</label><input type="date"></div>
+        </div>
+        <div class="form-row single">
+          <div class="form-group"><label>Home district in Kerala</label>
+            <select><option>Select district</option><option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option><option>Alappuzha</option><option>Kottayam</option><option>Idukki</option><option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option><option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option><option>Kannur</option><option>Kasaragod</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title"><span class="step-num">3</span> Contact & Location in Japan</div>
+        <div class="form-row">
+          <div class="form-group"><label>Email address</label><input type="email" placeholder="you@example.com"></div>
+          <div class="form-group"><label>Mobile (Japan)</label><input type="tel" placeholder="080-xxxx-xxxx"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Area in Kanagawa</label>
+            <select><option>Select area</option><option>Fujimi</option><option>Kawasaki (Nakahara)</option><option>Kawasaki (Takatsu)</option><option>Kawasaki (Miyamae)</option><option>Kawasaki (Tama)</option><option>Sagamihara</option><option>Yokohama</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label>Years living in Japan</label>
+            <select><option>Select</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>10+ years</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title"><span class="step-num">4</span> Interests & Skills</div>
+        <div style="margin-bottom:10px;font-size:13px;color:#666">What would you like to participate in? (select all that apply)</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" checked> Cultural events & festivals</label>
+          <label class="checkbox-item"><input type="checkbox"> Sports & outdoor activities</label>
+          <label class="checkbox-item"><input type="checkbox"> Malayalam language classes (children)</label>
+          <label class="checkbox-item"><input type="checkbox"> Cooking & food events</label>
+          <label class="checkbox-item"><input type="checkbox"> Volunteering & event organisation</label>
+          <label class="checkbox-item"><input type="checkbox"> Professional networking</label>
+          <label class="checkbox-item"><input type="checkbox"> Blog writing for the community</label>
+        </div>
+        <div class="form-row single" style="margin-top:14px">
+          <div class="form-group"><label>About yourself (optional)</label><textarea placeholder="Tell us a bit about yourself — where you're from in Kerala, what you do in Japan, anything you'd like to share with the community…"></textarea></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title"><span class="step-num">5</span> Confirm & Submit</div>
+        <div class="checkbox-group" style="margin-bottom:1.2rem">
+          <label class="checkbox-item"><input type="checkbox"> I agree to the community code of conduct</label>
+          <label class="checkbox-item"><input type="checkbox"> I consent to my name appearing in the members directory</label>
+          <label class="checkbox-item"><input type="checkbox"> I'd like to receive the community newsletter by email</label>
+        </div>
+        <div class="form-submit">
+          <button class="btn-gold" onclick="submitForm()" style="font-size:14px;padding:12px 28px">Submit application</button>
+          <div class="note">You'll receive a welcome email once your registration is approved.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ NEWS PAGE ════════════════ -->
+<div id="page-news" class="page">
+  <div class="page-hero">
+    <h1>News & Announcements <span class="ml-title">വാർത്തകളും അറിയിപ്പുകളും</span></h1>
+    <p>Stay updated with the latest news, announcements and stories from our community.</p>
+  </div>
+  <div class="section">
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Festival</button>
+      <button class="filter-btn">Education</button>
+      <button class="filter-btn">Community</button>
+      <button class="filter-btn">Food</button>
+      <button class="filter-btn">Welfare</button>
+    </div>
+    <div class="news-featured">
+      <div class="news-featured-main">
+        <div class="nfm-img" style="background:#FFF3E0">🥁</div>
+        <div class="nfm-body">
+          <div class="nfm-tag">Festival</div>
+          <div class="nfm-title">Onam Grand Celebrations 2025 — Save the Date!</div>
+          <div style="font-size:13px;color:#555;line-height:1.7">This year's Onam celebration will be held on September 5, 2025 at Kawasaki Stadium Hall. The committee has planned the biggest event yet — pookalam contest, grand sadhya, classical dance show, and a special kids' zone. Volunteer registrations are now open.</div>
+          <div class="nfm-footer"><span>May 22, 2025 · By Priya Mathew</span><span class="tag tag-festival">Festival</span></div>
+        </div>
+      </div>
+      <div class="news-sidebar-list">
+        <div class="news-side-item"><div class="nsi-tag">Education</div><div class="nsi-title">Malayalam language classes for children starting June 15 — enroll now</div><div class="nsi-date">May 15, 2025</div></div>
+        <div class="news-side-item"><div class="nsi-tag">Community</div><div class="nsi-title">50 families gathered for our spring Sadhya potluck — a huge success!</div><div class="nsi-date">May 4, 2025</div></div>
+        <div class="news-side-item"><div class="nsi-tag">Welfare</div><div class="nsi-title">Emergency support network launched for new arrivals in Kanagawa</div><div class="nsi-date">April 20, 2025</div></div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-bottom:1rem">All articles</div>
+    <div class="news-all-grid">
+      <div class="news-all-card"><div class="nac-img" style="background:#E8F5E9">🏏</div><div class="nac-body"><div class="nsi-tag">Sports</div><div class="news-card-title">KMC Cricket Tournament returns — register your team by June 10</div><div class="news-card-date">Apr 30, 2025</div></div></div>
+      <div class="news-all-card"><div class="nac-img" style="background:#EDE7F6">🎭</div><div class="nac-body"><div class="nsi-tag">Cultural</div><div class="news-card-title">Mohiniyattam workshop open to teenagers this July</div><div class="news-card-date">Apr 25, 2025</div></div></div>
+      <div class="news-all-card"><div class="nac-img" style="background:#FFF3E0">🍜</div><div class="nac-body"><div class="nsi-tag">Food</div><div class="news-card-title">Where to find Kerala groceries in Kawasaki — community guide updated</div><div class="news-card-date">Apr 18, 2025</div></div></div>
+      <div class="news-all-card"><div class="nac-img" style="background:#FCE4EC">🤝</div><div class="nac-body"><div class="nsi-tag">Welfare</div><div class="news-card-title">Japanese language support sessions every 2nd Sunday at Fujimi</div><div class="news-card-date">Apr 10, 2025</div></div></div>
+      <div class="news-all-card"><div class="nac-img" style="background:#E3F2FD">📋</div><div class="nac-body"><div class="nsi-tag">Community</div><div class="news-card-title">2024 AGM minutes and community accounts published</div><div class="news-card-date">Mar 28, 2025</div></div></div>
+      <div class="news-all-card"><div class="nac-img" style="background:#FFF8E1">🎵</div><div class="nac-body"><div class="nsi-tag">Cultural</div><div class="news-card-title">KMC choir performing at Kanagawa multicultural fair in August</div><div class="news-card-date">Mar 15, 2025</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ ABOUT PAGE ════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <h1>About Us <span class="ml-title">ഞങ്ങളെ കുറിച്ച്</span></h1>
+    <p>The story of Malayalees who found family far from home.</p>
+  </div>
+  <div class="about-hero-content">
+    <div class="about-story">
+      <h2>Our story</h2>
+      <p>The Kawasaki Fujimi Malayalee Community was formed in 2017 by a small group of Kerala families who had settled in Kanagawa Prefecture for work and education. What started as informal weekend gatherings — sharing home-cooked food and Malayalam films — has grown into a vibrant community of over 120 families.</p>
+      <div class="about-ml-quote">ഒരുമിച്ചു നിൽക്കുമ്പോൾ, Kerala ഇവിടെ അടുത്തു തോന്നും<br><span style="font-size:13px;color:#888;font-family:'DM Sans',sans-serif">When we stand together, Kerala feels near.</span></div>
+      <p>We celebrate every major Kerala festival — Onam, Vishu, Thiruvathira — and support each other through the joys and challenges of life in Japan. We are proud to be a bridge between our rich Kerala heritage and the beautiful culture of our adopted home, Japan.</p>
+    </div>
+    <div>
+      <div class="about-values">
+        <h3>Our values</h3>
+        <div class="value-item"><div class="value-icon" style="background:#FFF3E0">🌴</div><div><div class="value-title">Cultural pride</div><div class="value-desc">Keeping Malayalam language, arts, and traditions alive for our children born in Japan.</div></div></div>
+        <div class="value-item"><div class="value-icon" style="background:#E8F5E9">🤝</div><div><div class="value-title">Mutual support</div><div class="value-desc">Helping new arrivals settle in, find housing, navigate Japan's systems.</div></div></div>
+        <div class="value-item"><div class="value-icon" style="background:#EDE7F6">🇯🇵</div><div><div class="value-title">Integration</div><div class="value-desc">Participating in Japanese society, building friendships across cultures.</div></div></div>
+        <div class="value-item"><div class="value-icon" style="background:#FCE4EC">👨‍👩‍👧‍👦</div><div><div class="value-title">Family first</div><div class="value-desc">A safe, welcoming space for all generations — elders, adults, and children alike.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="section-title" style="margin-bottom:0">Our journey <span class="ml">ഞങ്ങളുടെ യാത്ര</span></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot">🌱</div><div><div class="tl-year">2017</div><div class="tl-title">Community founded</div><div class="tl-desc">8 families met for the first Onam in a Kawasaki apartment. A WhatsApp group was born.</div></div></div>
+      <div class="tl-item"><div class="tl-dot">🎉</div><div><div class="tl-year">2018</div><div class="tl-title">First public Onam event</div><div class="tl-desc">Held at Fujimi Civic Centre with 35 families. Malayalam film screening and sadhya.</div></div></div>
+      <div class="tl-item"><div class="tl-dot">📚</div><div><div class="tl-year">2020</div><div class="tl-title">Malayalam classes launched</div><div class="tl-desc">Online classes during COVID kept our children connected to their mother tongue.</div></div></div>
+      <div class="tl-item"><div class="tl-dot">🏆</div><div><div class="tl-year">2022</div><div class="tl-title">100 families milestone</div><div class="tl-desc">Community surpassed 100 registered family memberships. Formal committee elected.</div></div></div>
+      <div class="tl-item"><div class="tl-dot">🌟</div><div><div class="tl-year">2025</div><div class="tl-title">New website & growth</div><div class="tl-desc">Launching our community website with multilingual support. 120+ families and growing!</div></div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="section-title" style="margin-bottom:1rem">Get in touch <span class="ml">ബന്ധപ്പെടൂ</span></div>
+    <div class="contacts-grid">
+      <div class="contact-card"><div class="contact-label">General enquiries</div><div class="contact-val">info@kmc-japan.org</div><div class="contact-sub">Replies within 2 days</div></div>
+      <div class="contact-card"><div class="contact-label">WhatsApp community</div><div class="contact-val">+81 90-XXXX-XXXX</div><div class="contact-sub">Main community group</div></div>
+      <div class="contact-card"><div class="contact-label">Location</div><div class="contact-val">Kawasaki & Fujimi</div><div class="contact-sub">Kanagawa Prefecture, Japan</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ GALLERY PAGE ════════════════ -->
+<div id="page-gallery" class="page">
+  <div class="page-hero">
+    <h1>Photo Gallery <span class="ml-title">ഫോട്ടോ ഗ്യാലറി</span></h1>
+    <p>Moments and memories from our community events over the years.</p>
+  </div>
+  <div class="section">
+    <div class="gallery-filters filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Onam</button>
+      <button class="filter-btn">Vishu</button>
+      <button class="filter-btn">Sadhya</button>
+      <button class="filter-btn">Sports</button>
+      <button class="filter-btn">Cultural</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall" style="background:#FFF3E0"><div class="gallery-img">🥁</div><div class="gallery-overlay"><div class="gallery-caption">Onam Thiruvathirakali</div><div class="gallery-year">2024</div></div></div>
+      <div class="gallery-item" style="background:#E8F5E9"><div class="gallery-img">🌺</div><div class="gallery-overlay"><div class="gallery-caption">Pookalam competition</div><div class="gallery-year">2024</div></div></div>
+      <div class="gallery-item" style="background:#EDE7F6"><div class="gallery-img">🍛</div><div class="gallery-overlay"><div class="gallery-caption">Grand Sadhya feast</div><div class="gallery-year">2024</div></div></div>
+      <div class="gallery-item wide" style="background:#FCE4EC"><div class="gallery-img">🏏</div><div class="gallery-overlay"><div class="gallery-caption">Annual cricket tournament</div><div class="gallery-year">2024</div></div></div>
+      <div class="gallery-item" style="background:#FFF8E1"><div class="gallery-img">🎭</div><div class="gallery-overlay"><div class="gallery-caption">Classical dance show</div><div class="gallery-year">2023</div></div></div>
+      <div class="gallery-item" style="background:#E0F2F1"><div class="gallery-img">🌟</div><div class="gallery-overlay"><div class="gallery-caption">Vishu Kani celebration</div><div class="gallery-year">2024</div></div></div>
+      <div class="gallery-item" style="background:#FFF3E0"><div class="gallery-img">👨‍👩‍👧‍👦</div><div class="gallery-overlay"><div class="gallery-caption">Community family day</div><div class="gallery-year">2023</div></div></div>
+      <div class="gallery-item tall" style="background:#E3F2FD"><div class="gallery-img">🎵</div><div class="gallery-overlay"><div class="gallery-caption">KMC Choir performance</div><div class="gallery-year">2023</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="btn-outline-dark">Load more photos</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ BLOG PAGE ════════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero">
+    <h1>Community Blog <span class="ml-title">കമ്മ്യൂണിറ്റി ബ്ലോഗ്</span></h1>
+    <p>Stories, experiences, and voices from our community in Japan.</p>
+  </div>
+  <div class="section">
+    <div class="blog-grid">
+      <div class="blog-main">
+        <div class="blog-featured">
+          <div class="bfeat-img" style="background:#FFF3E0">✍️</div>
+          <div class="bfeat-body">
+            <div class="bfeat-tag">Life in Japan</div>
+            <div class="bfeat-title">Finding home in Kawasaki: my first five years</div>
+            <div style="font-size:13px;color:#555;line-height:1.7;margin-top:8px">Moving to Japan with a toddler and a suitcase full of Kerala spices wasn't in my plan — but here I am, five years later, with a second child born in Kawasaki and a heart that belongs to two countries. This is the story of how our community became family…</div>
+            <div class="bfeat-author"><div class="author-avatar" style="background:#2D6B3C">PM</div><div><div class="author-name">Priya Mathew</div><div class="author-date">May 20, 2025 · 6 min read</div></div></div>
+          </div>
+        </div>
+        <div class="blog-list-item"><div class="bli-img" style="background:#E8F5E9">🍛</div><div><div class="tag tag-food" style="margin-bottom:4px">Food</div><div class="bli-title">How I recreate Appam & Stew without a proper appe chatty in Japan</div><div class="bli-meta">By Rema Nair · May 12, 2025 · 4 min read</div></div></div>
+        <div class="blog-list-item"><div class="bli-img" style="background:#EDE7F6">📚</div><div><div class="tag tag-cultural" style="margin-bottom:4px">Culture</div><div class="bli-title">Teaching my daughter Malayalam in a country that speaks Japanese — our journey</div><div class="bli-meta">By Suja Thomas · May 5, 2025 · 5 min read</div></div></div>
+        <div class="blog-list-item"><div class="bli-img" style="background:#E3F2FD">💼</div><div><div class="tag tag-blog" style="margin-bottom:4px">Career</div><div class="bli-title">From Technopark to Tokyo: navigating IT careers as a Malayalee in Japan</div><div class="bli-meta">By Arun Jose · Apr 28, 2025 · 7 min read</div></div></div>
+        <div class="blog-list-item"><div class="bli-img" style="background:#FFF3E0">🌸</div><div><div class="tag tag-news" style="margin-bottom:4px">Seasons</div><div class="bli-title">Sakura and Sadness: missing Kerala summer during Japan's golden spring</div><div class="bli-meta">By Deepa Krishnan · Apr 15, 2025 · 3 min read</div></div></div>
+      </div>
+      <div class="blog-sidebar">
+        <div class="blog-sidebar-widget">
+          <div class="widget-title">Write for us</div>
+          <div class="write-btn-wrap">
+            <p>Have a story, recipe, or experience to share? We welcome contributions from all community members.</p>
+            <button class="btn-gold" style="width:100%" onclick="showPage('join')">Submit your article</button>
+          </div>
+        </div>
+        <div class="blog-sidebar-widget">
+          <div class="widget-title">Browse topics</div>
+          <div>
+            <span class="topic-pill">Life in Japan</span>
+            <span class="topic-pill">Food & Recipes</span>
+            <span class="topic-pill">Culture</span>
+            <span class="topic-pill">Malayalam</span>
+            <span class="topic-pill">Career</span>
+            <span class="topic-pill">Parenting</span>
+            <span class="topic-pill">Travel</span>
+            <span class="topic-pill">Festivals</span>
+            <span class="topic-pill">Kawasaki</span>
+          </div>
+        </div>
+        <div class="blog-sidebar-widget">
+          <div class="widget-title">Popular posts</div>
+          <div class="recent-post"><div class="rp-img">🛒</div><div><div class="rp-title">Where to buy Kerala groceries in greater Tokyo</div><div class="rp-date">March 2025</div></div></div>
+          <div class="recent-post"><div class="rp-img">🏥</div><div><div class="rp-title">Navigating Japanese hospitals: a survival guide</div><div class="rp-date">January 2025</div></div></div>
+          <div class="recent-post"><div class="rp-img">🎒</div><div><div class="rp-title">Enrolling your child in Japanese school: tips from experience</div><div class="rp-date">December 2024</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="nav-emblem" style="width:32px;height:32px;font-size:16px">ക</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;color:#fff">Kawasaki Malayalee Community</div>
+          <div style="font-size:11px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase">Fujimi · Kanagawa · Japan</div>
+        </div>
+      </div>
+      <div class="footer-brand-text">A home for Keralites in Kanagawa since 2017. Celebrating our culture, language, and traditions together.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Community</div>
+      <a class="footer-link" onclick="showPage('about')">About us</a>
+      <a class="footer-link" onclick="showPage('members')">Members</a>
+      <a class="footer-link" onclick="showPage('join')">Register free</a>
+      <a class="footer-link" onclick="showPage('about')">Contact</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Content</div>
+      <a class="footer-link" onclick="showPage('events')">Events</a>
+      <a class="footer-link" onclick="showPage('news')">News</a>
+      <a class="footer-link" onclick="showPage('blog')">Blog</a>
+      <a class="footer-link" onclick="showPage('gallery')">Gallery</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <a class="footer-link">WhatsApp Group</a>
+      <a class="footer-link">Facebook Page</a>
+      <a class="footer-link">YouTube Channel</a>
+      <a class="footer-link">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Kawasaki Fujimi Malayalee Community · Kanagawa, Japan</div>
+    <div class="footer-flags">🇮🇳 🤝 🇯🇵</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ Application submitted! We'll be in touch soon.</div>
+
+<script>
+const MEMBERS = [
+  {init:'AJ',name:'Arun Jose',role:'Community Chair',area:'Fujimi',since:'2017',bg:'#12251A'},
+  {init:'PM',name:'Priya Mathew',role:'Events Lead',area:'Kawasaki',since:'2018',bg:'#7B5EA7'},
+  {init:'SK',name:'Suresh Kumar',role:'Treasurer',area:'Fujimi',since:'2018',bg:'#B84020'},
+  {init:'RN',name:'Rema Nair',role:'Cultural Sec.',area:'Kawasaki',since:'2019',bg:'#0F6E56'},
+  {init:'BV',name:'Biju Varghese',role:'Sports Coord.',area:'Kawasaki',since:'2019',bg:'#1A4A7A'},
+  {init:'ST',name:'Suja Thomas',role:'Member',area:'Fujimi',since:'2020',bg:'#6B3A2A'},
+  {init:'DK',name:'Deepa Krishnan',role:'Blog Editor',area:'Kawasaki',since:'2020',bg:'#4A6B2A'},
+  {init:'MJ',name:'Manoj Joseph',role:'Member',area:'Sagamihara',since:'2021',bg:'#2A4A6B'},
+  {init:'AN',name:'Anu Nambiar',role:'Member',area:'Yokohama',since:'2021',bg:'#6B2A4A'},
+  {init:'RK',name:'Rajan Krishnan',role:'Member',area:'Fujimi',since:'2022',bg:'#3A6B4A'},
+  {init:'SV',name:'Sreedevi Varma',role:'Member',area:'Kawasaki',since:'2022',bg:'#6B5A2A'},
+  {init:'TM',name:'Thomas Mathew',role:'Member',area:'Kawasaki',since:'2022',bg:'#2A6B6B'},
+  {init:'PG',name:'Parvathy Gopan',role:'Member',area:'Fujimi',since:'2023',bg:'#6B2A2A'},
+  {init:'VN',name:'Vinod Nair',role:'Member',area:'Sagamihara',since:'2023',bg:'#4A2A6B'},
+  {init:'AK',name:'Asha Kurian',role:'Member',area:'Kawasaki',since:'2024',bg:'#2A6B3A'},
+  {init:'JP',name:'Jijo Paul',role:'Member',area:'Fujimi',since:'2024',bg:'#6B4A2A'},
+];
+
+function renderMembers(list) {
+  const grid = document.getElementById('membersGrid');
+  grid.innerHTML = list.map(m => `
+    <div class="member-card">
+      <div class="member-avatar" style="background:${m.bg}">${m.init}</div>
+      <div class="member-name">${m.name}</div>
+      <div class="member-role">${m.role}</div>
+      <div class="member-area">${m.area}</div>
+      <div class="member-since">Since ${m.since}</div>
+    </div>
+  `).join('');
+}
+
+function filterMembers() {
+  const q = (document.getElementById('memberSearch').value || '').toLowerCase();
+  const area = document.getElementById('memberArea').value;
+  const filtered = MEMBERS.filter(m => {
+    const matchQ = !q || m.name.toLowerCase().includes(q) || m.area.toLowerCase().includes(q) || m.role.toLowerCase().includes(q);
+    const matchA = !area || m.area === area;
+    return matchQ && matchA;
+  });
+  renderMembers(filtered);
+}
+renderMembers(MEMBERS);
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.filter-bar, .gallery-filters').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+function selectMem(el) {
+  el.closest('.membership-options').querySelectorAll('.mem-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitForm() {
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
